@@ -1,0 +1,22 @@
+services:
+  base_datos:
+    image: postgres:16
+    container_name: verduleria_db
+    environment:
+      POSTGRES_USER: abrilcr
+      POSTGRES_PASSWORD: abrilcr7
+      POSTGRES_DB: verduleria
+    ports:
+      - "5433:5432"
+    volumes:
+      - type: bind
+        source: ./verduleria.sql
+        target: /docker-entrypoint-initdb.d/01_verduleria.sql
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U abrilcr -d verduleria"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
